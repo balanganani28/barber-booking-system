@@ -1,8 +1,0 @@
-{% extends "base.html" %}
-{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
-{% block title %}Error {{ code }} · Barber Demo{% endblock %}
-{% block content %}
-<h1>Error {{ code }}</h1>
-<p class="lead">{{ message }}</p>
-<p><a class="btn" href="{{ url_for('index') }}">Back to the times</a></p>
-{% endblock %}
