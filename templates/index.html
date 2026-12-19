@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Available times · Barber Demo{% endblock %}
+{% block content %}
+<h1>Available times</h1>
+<p class="lead">Pick a time and send a request. The barber reviews every request and confirms shortly. Regular clients get first pick of some slots.</p>
+
+{% for day in days %}
+<section class="day">
+  <h2>{{ day.label }}</h2>
+  <ul class="slots">
+    {% for s in day.slots %}
+    <li class="slot slot-{{ s.state }}">
+      <div>
+        <span class="time">{{ s.time }}</span>
+        <span class="badge badge-{{ s.state }}">{{ s.label }}</span>
+      </div>
+      {% if s.requestable %}
+      <a class="btn" href="{{ url_for('request_form', slot=s.key) }}">Request<span class="sr-only"> {{ day.label }} {{ s.time }}</span></a>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>No upcoming times are listed right now. Please check back soon.</p>
+{% endfor %}
+{% endblock %}

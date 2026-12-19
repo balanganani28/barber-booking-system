@@ -1,0 +1,30 @@
+{% extends "admin_base.html" %}
+{% block title %}Requests · Barber admin{% endblock %}
+{% block content %}
+<h1>Pending requests</h1>
+<p class="lead">Regular clients are listed first.</p>
+
+{% for r in rows %}
+<article class="card request">
+  <div class="request-head">
+    <h2>{{ r.name }}</h2>
+    <span class="badge badge-tier-{{ r.tier|lower }}">{{ r.tier }}</span>
+  </div>
+  <p class="when">{{ r.when }}</p>
+  <p>{{ r.service }}</p>
+  <p class="muted">Completed visits: {{ r.visits }} · Strikes: {{ r.strikes }}{% if r.competing > 1 %} · {{ r.competing }} requests for this slot{% endif %}</p>
+  <div class="actions">
+    <form method="post" action="{{ url_for('admin_approve', number=r.number) }}" data-once>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ok" type="submit">Approve</button>
+    </form>
+    <form method="post" action="{{ url_for('admin_decline', number=r.number) }}" data-once>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-danger" type="submit">Decline</button>
+    </form>
+  </div>
+</article>
+{% else %}
+<p>No pending requests.</p>
+{% endfor %}
+{% endblock %}
