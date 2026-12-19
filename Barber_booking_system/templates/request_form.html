@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Request a time · Barber Demo{% endblock %}
+{% block content %}
+<h1>Request a time</h1>
+<p class="lead">This is a request, not an instant booking. The barber will confirm shortly.</p>
+
+{% if error %}<p class="flash flash-error" role="alert">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ url_for('request_form') }}" class="card form" data-once>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <label for="name">Your name</label>
+  <input id="name" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name" value="{{ v.name }}">
+
+  <label for="phone">Cell number</label>
+  <input id="phone" name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="082 123 4567" value="{{ v.phone }}">
+
+  <label for="service">Service</label>
+  <select id="service" name="service" required>
+    <option value="">Choose a service</option>
+    {% for svc in services %}
+    <option value="{{ svc }}" {% if v.service == svc %}selected{% endif %}>{{ svc }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="slot">Time slot</label>
+  <select id="slot" name="slot" required>
+    <option value="">Choose a time</option>
+    {% for day in days %}
+    <optgroup label="{{ day.label }}">
+      {% for s in day.slots %}
+      <option value="{{ s.key }}" {% if v.slot == s.key %}selected{% endif %}>{{ s.time }}{% if s.state == 'locked' %} (regulars only){% endif %}</option>
+      {% endfor %}
+    </optgroup>
+    {% endfor %}
+  </select>
+
+  {# Honeypot: hidden from people, bots tend to fill it in. #}
+  <div class="hp" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </div>
+
+  <label class="check">
+    <input type="checkbox" name="consent" value="yes" required>
+    <span>I agree to the <a href="{{ url_for('privacy') }}">privacy notice</a>.</span>
+  </label>
+
+  <button class="btn btn-wide" type="submit">Send request</button>
+</form>
+{% endblock %}
