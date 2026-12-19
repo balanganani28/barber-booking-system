@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Cookies · Barber Demo{% endblock %}
+{% block content %}
+<h1>Cookies</h1>
+<p class="lead">We use one cookie, and it is strictly necessary for the site to work safely. We do not use analytics, advertising, tracking or third party embeds.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Name</th><th>Purpose</th><th>Lifetime</th><th>Strictly necessary?</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>session</code></td>
+      <td>A signed cookie that holds a security token for our forms (protects you from forged requests), short messages such as "Approved", and, for the barber only, the login state.</td>
+      <td>Visitors: until you close your browser. Barber: up to 2 hours after logging in, or until logout.</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Because only strictly necessary cookies are used, no consent banner is shown. You can delete the cookie in your browser settings at any time; the site will simply create a new one.</p>
+{% endblock %}

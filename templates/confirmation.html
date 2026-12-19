@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Request received · Barber Demo{% endblock %}
+{% block content %}
+<h1>Request received</h1>
+<p class="lead">Request received, the barber will confirm shortly.</p>
+<p>Please keep your phone nearby. You can <a href="{{ url_for('index') }}">look at the other times</a> while you wait.</p>
+{% endblock %}
